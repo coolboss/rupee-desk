@@ -152,5 +152,28 @@ ok("above 75 lakh: not eligible, audit by size", !bc.eligible && bc.better === "
 bc = FE.bizCompare(P({}, { on: true }), { type: "business", receipts: 1.5 * CR, cash: 20 * L, expenses: 1.55 * CR, supply: "goods", fixed: 2 * L, reserve: 9 * L }, "2026-27");
 eq("44AD profit 6% and 8%", bc.presProfit, 1.5 * CR * .06 + 20 * L * .08, 1); ok("cash over 5%: 2 crore limit", bc.limit === 2 * CR && bc.eligible); eq("business buffer months", bc.bufferMonths, 4.5, .01);
 
+/* capital gains book */
+{
+  const E = (v, k, d) => ({ v, k, d: d || "" }), base = { normal: 51 * L, div: 6 * L }, o = { regime: "new", age: 62 };
+  const ent = [E(4.8 * L, "ltE", "2026-05-12"), E(2.15 * L, "ltE", "2026-08-20"), E(-.6 * L, "ltE", "2026-10-03"), E(18.5 * L, "ltO"), E(1.2 * L, "stE", "2026-06-30"), E(.65 * L, "stE"), E(-.4 * L, "stE", "2026-11-18"), E(.9 * L, "stO")];
+  const gb = FE.gainsBook(ent, base, o, "2026-27", new Date(2026, 11, 1));
+  /* slab 51.9L: 3L + 27.9L x 30% = 11.37L; gains 20% x 1.45L + 12.5% x (5.1L + 18.5L) = 3.24L; surcharge 10% on 14.61L; cess 4% */
+  eq("book: total tax", gb.r.exact, (1137000 + 324000) * 1.1 * 1.04, 1);
+  eq("book: base tax with marginal relief at 51L", gb.r0.exact, (1080000 + 1 * L) * 1.04, 1);
+  eq("book: gains tax is the difference", gb.cg, gb.r.exact - gb.r0.exact, 1);
+  eq("book: kinds add up to gains tax", gb.bucket.ltE + gb.bucket.ltO + gb.bucket.stE + gb.bucket.stO, gb.cg, 1);
+  eq("book: final LTCG rate", gb.fin.ltE, .125 * 1.1 * 1.04, 1e-9); eq("book: slab gains at 30%", gb.fin.stO, .3 * 1.1 * 1.04, 1e-9);
+  eq("book: losses set off", gb.setOff, 1 * L, 1); eq("book: 1.25L free used", gb.ltFree, 1.25 * L, 1); eq("book: no room left", gb.room, 0);
+  eq("book: quarterly gains dues add up", gb.q.reduce((s, x) => s + x.gains, 0), gb.cg, 1); ok("book: next instalment is 15 Dec", gb.next === 2);
+  ok("book: quarter of 16 June is Q2", FE.gainQuarter("2026-06-16", 2026) === 1 && FE.gainQuarter("2026-06-15", 2026) === 0 && FE.gainQuarter("2027-03-20", 2026) === 3);
+  const lossy = FE.gainsBook([E(-3 * L, "stE"), E(1 * L, "ltE"), E(-50000, "ltO")], base, o, "2026-27");
+  ok("book: long-term loss first, then short-term loss against what is left, rest carried", lossy.g.ltE === 0 && lossy.cfST === 2.5 * L && lossy.cfLT === 0 && lossy.cg === 0);
+  const pl = FE.gainsPlan(ent, base, o, "ltE", 5 * L);
+  eq("plan: booking now adds 12.5% plus surcharge and cess", pl.add, 5 * L * .125 * 1.1 * 1.04, 1);
+  ok("plan: best is never above either extreme", pl.best.total <= pl.allNow + .5 && pl.best.total <= pl.allLater + .5);
+  const st = FE.gainsPlan([], { normal: 30 * L }, o, "stE", 2 * L);
+  eq("plan: waiting to long-term", st.hold, (2 * L - 1.25 * L) * .125 * 1.04, 1); eq("plan: short-term now", st.add, 2 * L * .2 * 1.04, 1);
+}
+
 console.log(`${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

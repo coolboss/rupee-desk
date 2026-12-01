@@ -2,7 +2,7 @@
 let playwright; try { playwright = require("playwright"); } catch (e) { playwright = require("/opt/npm-tools/node_modules/playwright"); }
 const { chromium } = playwright;
 const LAUNCH = { args: ["--no-sandbox"] }; { const c = process.env.CHROME || "/usr/bin/google-chrome"; if (require("fs").existsSync(c)) LAUNCH.executablePath = c; }
-const ROUTES=["home","plan","wealth","cash","business","tax","goals","retire","loans","cover","invest","tools","calendar","data"];
+const ROUTES=["home","plan","wealth","cash","business","tax","gains","goals","retire","loans","cover","invest","tools","calendar","data"];
 (async()=>{const b=await chromium.launch(LAUNCH);let bad=0;
  for(const [vp,w,h,scheme] of [['m',390,844,'light'],['d',1320,860,'light'],['md',390,844,'dark']]){
   const ctx=await b.newContext({viewport:{width:w,height:h},colorScheme:scheme});const p=await ctx.newPage();const errs=[];

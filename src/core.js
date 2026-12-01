@@ -19,7 +19,7 @@ const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0
 const KEY = "rupee-desk-v1";
 function blankMember(kind, name) { return { id: uid(), kind: kind || "ind", name: name || (kind === "huf" ? "HUF" : "Me"), age: kind === "huf" ? "" : 40, occ: kind === "huf" ? "" : "salaried", regime: "auto", on: true, t: { metro: "no", govt: "no", bizMode: "none", selfSenior: "no", parSenior: "no", payMonth: 4 } }; }
 function blankState() {
-  return { v: 1, meta: { created: Date.now(), updated: Date.now(), sample: false }, year: FE.yearForDate(TODAY), members: [blankMember("ind", "Me")], assets: [], liabs: [], income: [], expense: [], goals: [], policies: [], reminders: [], history: [], biz: [], checklist: {},
+  return { v: 1, meta: { created: Date.now(), updated: Date.now(), sample: false }, year: FE.yearForDate(TODAY), members: [blankMember("ind", "Me")], assets: [], liabs: [], income: [], expense: [], goals: [], policies: [], reminders: [], history: [], biz: [], checklist: {}, gains: {},
     retire: { age: 40, retAge: 60, endAge: 90, corpus: 0, saveMonthly: 0, stepUp: 8, spend: 0, pension: 0, eqPre: 60, eqPost: 35, infl: 6, eqRet: 11.5, eqVol: 18, debtRet: 7 },
     compare: { amt: 10 * L, yrs: 10, who: "", harvest: true }, loan: { id: "", extra: 0, lump: 0, alt: 7 }, tools: { id: "sip" }, ui: { taxWho: "", biz: "" },
     settings: { infl: 6, dependants: "yes", kids: 0, daughter: "no", risk: "balanced", lead: "", target: { equity: 60 }, cloud: true } };
@@ -107,7 +107,7 @@ const SAMPLES = {
 };
 function migrate(o) { const b = blankState(); if (!o || typeof o !== "object" || !Array.isArray(o.members)) return null; const S = Object.assign(b, o); ["retire", "compare", "loan", "tools", "ui", "settings", "meta"].forEach(k => S[k] = Object.assign({}, blankState()[k], o[k] || {})); S.settings.target = Object.assign({ equity: 60 }, (o.settings || {}).target || {});
   ["members", "assets", "liabs", "income", "expense", "goals", "policies", "reminders", "history", "biz"].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; S[k].forEach(x => { if (x && !x.id) x.id = uid(); }); });
-  S.members.forEach(m => { m.t = Object.assign({}, blankMember(m.kind).t, m.t || {}); if (m.on == null) m.on = true; if (m.kind !== "huf" && !FE.OCC[m.occ]) m.occ = FE.defaultOcc(m.age); }); if (!S.members.length) S.members = [blankMember("ind", "Me")]; if (!FE.YEARS[S.year]) S.year = FE.yearForDate(TODAY); S.checklist = S.checklist || {}; return S; }
+  S.members.forEach(m => { m.t = Object.assign({}, blankMember(m.kind).t, m.t || {}); if (m.on == null) m.on = true; if (m.kind !== "huf" && !FE.OCC[m.occ]) m.occ = FE.defaultOcc(m.age); }); if (!S.members.length) S.members = [blankMember("ind", "Me")]; if (!FE.YEARS[S.year]) S.year = FE.yearForDate(TODAY); S.checklist = S.checklist || {}; if (!S.gains || typeof S.gains !== "object" || Array.isArray(S.gains)) S.gains = {}; return S; }
 let S, storeOK = true;
 try { S = migrate(JSON.parse(localStorage.getItem(KEY))); } catch (e) { storeOK = false; }
 if (!S) S = sampleState();
@@ -228,7 +228,7 @@ function lineChart(o) { /* {x:[labels], y:[...], y2, lo, hi, tips:[...], markX, 
 const ROUTES = [
   { id: "home", name: "Home", grp: "home" },
   { id: "wealth", name: "Assets and loans", grp: "money" }, { id: "cash", name: "Cash flow", grp: "money" }, { id: "business", name: "Business", grp: "money" },
-  { id: "tax", name: "Tax", grp: "tax" },
+  { id: "tax", name: "Tax", grp: "tax" }, { id: "gains", name: "Capital gains", grp: "tax" },
   { id: "plan", name: "My plan", grp: "plan" }, { id: "goals", name: "Goals", grp: "plan" }, { id: "retire", name: "Retirement", grp: "plan" }, { id: "loans", name: "Loans", grp: "plan" }, { id: "cover", name: "Insurance", grp: "plan" },
   { id: "invest", name: "Compare options", grp: "more" }, { id: "tools", name: "Calculators", grp: "more" }, { id: "calendar", name: "Calendar", grp: "more" }, { id: "data", name: "Data and backup", grp: "more" }];
 const TABS = [["home", "Home", "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"], ["money", "Money", "M4 7h16v11H4z M4 10h16 M15.5 14.5h1.5"], ["tax", "Tax", "M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z M10 8h4 M10 12h4"], ["plan", "Plan", "M4 19h16 M6 16l4-5 3 3 5-7"], ["more", "More", "M5 12h.01 M12 12h.01 M19 12h.01"]];
