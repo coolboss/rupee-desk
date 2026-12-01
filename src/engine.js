@@ -194,6 +194,68 @@
     return res;
   }
 
+  /* ---------- capital gains book: many sales, set-off, tax by kind, quarterly dues, sale planner ----------
+     entries: [{v: signed amount, k: "stE"|"stO"|"ltE"|"ltO", d: "yyyy-mm-dd" or ""}]
+     stE short-term equity (20%), stO short-term other (slab), ltE long-term equity (12.5% beyond ₹1.25L), ltO long-term other (12.5%)
+     base: the person's income other than gains { normal, div, vda, agri, credits } */
+  const GZ = () => ({ stE: 0, stO: 0, ltE: 0, ltO: 0 });
+  function gainQuarter(d, start) {
+    if (!d) return null; const [y, m, dd] = String(d).split("-").map(Number); if (!y || !m) return null;
+    const mi = (y - start) * 12 + m - 1; /* months from January of the start year; instalments fall in June, September, December */
+    for (let i = 0; i < 3; i++) { const M = [5, 8, 11][i]; if (mi < M || (mi === M && dd <= 15)) return i; }
+    return 3;
+  }
+  function gainsNet(entries, w, extra) {
+    const n = GZ(); (entries || []).forEach(e => { const v = num(e.v); if (v && n[e.k] != null) n[e.k] += v * (w ? w(e) : 1); });
+    if (extra) for (const k in extra) n[k] += extra[k]; return n;
+  }
+  /* short-term loss first against short-term gains (slab-rated first), long-term loss against long-term gains, then what is left of the short-term loss against long-term gains */
+  function gainsSetoff(n) {
+    const g = { stO: max0(n.stO), stE: max0(n.stE), ltO: max0(n.ltO), ltE: max0(n.ltE) };
+    let st = max0(-n.stE) + max0(-n.stO), lt = max0(-n.ltE) + max0(-n.ltO);
+    const eat = (loss, ks) => { ks.forEach(k => { const u = Math.min(loss, g[k]); g[k] -= u; loss -= u; }); return loss; };
+    st = eat(st, ["stO", "stE"]); lt = eat(lt, ["ltO", "ltE"]); st = eat(st, ["ltO", "ltE"]);
+    return { g, cfST: st, cfLT: lt };
+  }
+  function gainsTax(base, g, o) { return taxOn({ normal: max0(base.normal) + g.stO, div: max0(base.div), st: g.stE, lt: g.ltE, lo: g.ltO, vda: max0(base.vda), agri: max0(base.agri) }, o); }
+  function gainsBook(entries, base, o, yearKey, today) {
+    const Y = YEARS[yearKey] || YEARS["2026-27"], now = today || new Date();
+    const so = gainsSetoff(gainsNet(entries)), g = so.g, r = gainsTax(base, g, o), r0 = gainsTax(base, GZ(), o), cg = Math.max(0, r.exact - r0.exact);
+    const gross = GZ(), net = GZ(); let grossAll = 0, loss = 0;
+    (entries || []).forEach(e => { const v = num(e.v); if (!v || gross[e.k] == null) return; net[e.k] += v; if (v > 0) { gross[e.k] += v; grossAll += v; } else loss -= v; });
+    /* each kind's share of the gains tax, by what the tax would be without it */
+    const w = GZ(); let ws = 0; for (const k in w) { if (g[k] > 0) { const h = Object.assign({}, g); h[k] = 0; w[k] = Math.max(0, r.exact - gainsTax(base, h, o).exact); ws += w[k]; } }
+    const bucket = GZ(); for (const k in bucket) bucket[k] = ws > 0 ? cg * w[k] / ws : 0;
+    const regime = o.regime === "old" ? "old" : "new", slabs = regime === "new" ? NEW_SLABS : oldSlabs(o.huf ? 40 : num(o.age) || 40, !!o.huf);
+    const top = Math.max(0, r.normal - (g.stO > 0 ? 1 : 0)); let slab = .30; for (const [hi, rt] of slabs) if (top < hi) { slab = rt; break; }
+    const rS = Math.min(r.surRate, .15), rN = r.surRateSlab;
+    const rate = { ltE: .125, ltO: .125, stE: .20, stO: slab }, fin = { ltE: .125 * (1 + rS) * 1.04, ltO: .125 * (1 + rS) * 1.04, stE: .20 * (1 + rS) * 1.04, stO: slab * (1 + rN) * 1.04 };
+    /* quarterly dues: tax on gains falls in the instalment after the sale; other income follows 15/30/30/25 */
+    const und = o.und === "q4" ? "q4" : "spread", dues = [new Date(Y.start, 5, 15), new Date(Y.start, 8, 15), new Date(Y.start, 11, 15), new Date(Y.start + 1, 2, 15)];
+    const otherTax = Math.max(0, r0.exact - max0(base.credits)), q = []; let paid = 0;
+    for (let i = 0; i < 4; i++) {
+      const wq = e => { const qq = gainQuarter(e.d, Y.start); return qq != null ? (qq <= i ? 1 : 0) : und === "q4" ? (i === 3 ? 1 : 0) : (i + 1) / 4; };
+      const cum = Math.max(0, gainsTax(base, gainsSetoff(gainsNet(entries, wq)).g, o).exact - r0.exact), gq = Math.max(0, cum - paid); paid += gq;
+      const oq = otherTax * [.15, .30, .30, .25][i]; q.push({ i, due: dues[i], gains: gq, other: oq, total: gq + oq, cum });
+    }
+    let next = dues.findIndex(d => now <= new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59)); if (next < 0) next = 3;
+    const ltFree = Math.min(g.ltE, 1.25 * L), taxable = g.stE + g.stO + g.ltE + g.ltO - ltFree - r.exemptUsed;
+    return { r, r0, cg, g, net, gross, grossAll, loss, setOff: grossAll - (g.stE + g.stO + g.ltE + g.ltO), cfST: so.cfST, cfLT: so.cfLT, bucket, rate, fin, rS, rN, slab,
+      q, next, overpaid: Math.max(0, paid - cg), ltFree, basicUsed: r.exemptUsed, taxable: Math.max(0, taxable), room: Math.max(0, 1.25 * L - g.ltE) };
+  }
+  /* a gain of `v` of kind `k` still to be booked: what it adds now, what it would cost next year, and the best split between the two.
+     Next year is assumed to have the same rules and other income and no other gains. */
+  function gainsPlan(entries, base, o, k, v) {
+    v = max0(v); if (!GZ().hasOwnProperty(k)) k = "ltE";
+    const cur = gainsTax(base, gainsSetoff(gainsNet(entries)).g, o).exact, r0 = gainsTax(base, GZ(), o).exact;
+    const nowAdd = (kk, x) => x > 0 ? Math.max(0, gainsTax(base, gainsSetoff(gainsNet(entries, null, { [kk]: x })).g, o).exact - cur) : 0;
+    const nextAdd = x => { if (x <= 0) return 0; const g = GZ(); g[k] = x; return Math.max(0, gainsTax(base, g, o).exact - r0); };
+    const pts = []; for (let i = 0; i <= 20; i++) { const f = i / 20, a = nowAdd(k, v * f), b = nextAdd(v * (1 - f)); pts.push({ f, now: a, next: b, total: a + b }); }
+    let best = pts[0]; pts.forEach(p => { if (p.total < best.total - .5) best = p; });
+    const hold = k === "stE" ? nowAdd("ltE", v) : k === "stO" ? nowAdd("ltO", v) : null;
+    return { v, k, add: pts[20].now, next: pts[0].next, pts, best, allNow: pts[20].total, allLater: pts[0].total, hold };
+  }
+
   /* ---------- money maths ---------- */
   const fvLump = (P, r, n) => P * Math.pow(1 + r, n);
   /* monthly SIP of m, yearly return r, n years, raised by `step` each year; paid at the start of each month */
@@ -580,6 +642,7 @@
   }
 
   return { L, CR, YEARS, RULES_VERIFIED, RATES_ASOF, yearForDate, sec, NEW_SLABS, oldSlabs, slabTax, surRate, taxOn, computePerson, bestRegime, marginalRates, advanceTax,
+    gainQuarter, gainsNet, gainsSetoff, gainsTax, gainsBook, gainsPlan,
     fvLump, fvSip, sipNeeded, emi, loanPath, goalStatus, xirr, retirementSim, PROD, growAfterTax, cagr, CLASSES, GROUPS, LIAB, perMonth, totals, insuredGaps, healthChecks, calendar,
     OCC, occOf, defaultOcc, STAGES, lifeStage, leadOf, suggestMix, TIPS, incomeBand, schemes, plan, bizCompare };
 });

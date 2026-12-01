@@ -261,6 +261,56 @@ footer.fine{margin-top:22px;font-size:.78rem;line-height:1.5;color:var(--ink-3);
 .mixrow{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center;margin-top:8px;font-size:.84rem;color:var(--ink-2)}
 .mixrow .segbar{height:18px}
 
+/* capital gains book */
+.cg-rates{display:grid;gap:6px;margin:10px 0}
+.cg-rates>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.86rem}
+.cg-rates>div>span:first-child{width:52px;color:var(--ink-3)}
+.cg-rates i,.cg-rt i{font-style:normal;color:var(--ink-3)}
+.cg-rates small{color:var(--ink-3);font-size:.78rem}
+.cg-lt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--bg);border-radius:10px;padding:9px 11px;margin-bottom:4px}
+.cg-lt span{display:block;font:600 .64rem/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.cg-lt b{font:500 1rem/1.3 var(--mono);white-space:nowrap}
+.cg-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto 44px;gap:6px;align-items:center;padding:7px 0;border-top:1px solid var(--grid)}
+.cg-sg,.cg-ty,.cg-dt{min-height:44px;border:1px solid var(--rule);border-radius:9px;background:var(--sheet);color:var(--ink-2)}
+.cg-sg{font-size:1.2rem;line-height:1}
+.cg-sg.neg{color:var(--red);border-color:var(--red)}
+.cg-ty{padding:0 10px;min-width:72px;font:600 .84rem/1 var(--sans)}
+.cg-ty.o{border-color:var(--gold);color:var(--gold)}
+.cg-dt{display:grid;place-items:center;font:600 .8rem/1 var(--sans)}
+.cg-dt.on{border-color:var(--accent);color:var(--accent)}
+.cg-amt{width:100%;min-height:44px;padding:8px 11px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);font:500 1rem var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.cg-amt.bad,#cg-pv.bad{border-color:var(--red)}
+.cg-rt{grid-column:2/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--ink-3)}
+.cg-rt:empty{display:none}
+.cg-rt b{margin-left:auto;font:500 .84rem var(--mono);color:var(--ink);white-space:nowrap}
+.cg-dw{grid-column:2/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.86rem;color:var(--ink-2)}
+.cg-dw input{min-height:40px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:0 8px}
+.cg-qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:end}
+.cg-q{display:grid;justify-items:center;gap:4px;padding:6px 2px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink)}
+.cg-q[aria-pressed="true"]{border-color:var(--rule);background:var(--bg)}
+.cg-q .v{font:500 .84rem var(--mono);white-space:nowrap}
+.cg-q b{font:600 .82rem/1.2 var(--sans)}
+.cg-q span:last-child{font-size:.74rem;color:var(--ink-3);white-space:nowrap}
+.cg-q.now b{color:var(--gold)}
+.cg-qb{height:110px;width:min(42px,80%);display:flex;flex-direction:column-reverse;background:var(--grid);border-radius:5px;overflow:hidden}
+.cg-qb i{display:block}
+.cg-lr{display:grid;grid-template-columns:128px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:.84rem;padding:4px 0}
+.cg-lr.dim{opacity:.45}
+.cg-lb{display:flex;height:12px;background:var(--grid);border-radius:4px;overflow:hidden}
+.cg-lb i{display:block}
+.cg-lr b{text-align:right;font:500 .84rem var(--mono);white-space:nowrap}
+.cg-pg{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.cg-pg{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}}
+.cg-kseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cg-add{font:400 clamp(1.9rem,1.2rem + 2.5vw,2.6rem)/1.1 var(--display);margin:14px 0 4px}
+.cg-flow{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.cg-flow{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.cg-wr{display:grid;grid-template-columns:150px minmax(0,1fr) 104px;gap:10px;align-items:center;font-size:.86rem;padding:4px 0}
+.cg-wt{position:relative;height:18px;background:var(--grid);border-radius:4px}
+.cg-wt i{position:absolute;top:0;bottom:0;border-radius:4px}
+.cg-wr b{text-align:right;font:500 .84rem var(--mono);white-space:nowrap}
+@media (max-width:520px){.cg-wr{grid-template-columns:minmax(0,1fr) 100px}.cg-wt{grid-column:1/-1;grid-row:2}.cg-lr{grid-template-columns:100px minmax(0,1fr) 58px}}
+
 </style>
 </head>
 <body>
@@ -463,6 +513,68 @@ footer.fine{margin-top:22px;font-size:.78rem;line-height:1.5;color:var(--ink-3);
     });
     if (paid < .9 * net) { const months = Math.max(1, Math.round(num(t.payMonth) || 4)); res.b234 = floor100(net - paid) * .01 * months; res.b234Months = months; }
     return res;
+  }
+
+  /* ---------- capital gains book: many sales, set-off, tax by kind, quarterly dues, sale planner ----------
+     entries: [{v: signed amount, k: "stE"|"stO"|"ltE"|"ltO", d: "yyyy-mm-dd" or ""}]
+     stE short-term equity (20%), stO short-term other (slab), ltE long-term equity (12.5% beyond ₹1.25L), ltO long-term other (12.5%)
+     base: the person's income other than gains { normal, div, vda, agri, credits } */
+  const GZ = () => ({ stE: 0, stO: 0, ltE: 0, ltO: 0 });
+  function gainQuarter(d, start) {
+    if (!d) return null; const [y, m, dd] = String(d).split("-").map(Number); if (!y || !m) return null;
+    const mi = (y - start) * 12 + m - 1; /* months from January of the start year; instalments fall in June, September, December */
+    for (let i = 0; i < 3; i++) { const M = [5, 8, 11][i]; if (mi < M || (mi === M && dd <= 15)) return i; }
+    return 3;
+  }
+  function gainsNet(entries, w, extra) {
+    const n = GZ(); (entries || []).forEach(e => { const v = num(e.v); if (v && n[e.k] != null) n[e.k] += v * (w ? w(e) : 1); });
+    if (extra) for (const k in extra) n[k] += extra[k]; return n;
+  }
+  /* short-term loss first against short-term gains (slab-rated first), long-term loss against long-term gains, then what is left of the short-term loss against long-term gains */
+  function gainsSetoff(n) {
+    const g = { stO: max0(n.stO), stE: max0(n.stE), ltO: max0(n.ltO), ltE: max0(n.ltE) };
+    let st = max0(-n.stE) + max0(-n.stO), lt = max0(-n.ltE) + max0(-n.ltO);
+    const eat = (loss, ks) => { ks.forEach(k => { const u = Math.min(loss, g[k]); g[k] -= u; loss -= u; }); return loss; };
+    st = eat(st, ["stO", "stE"]); lt = eat(lt, ["ltO", "ltE"]); st = eat(st, ["ltO", "ltE"]);
+    return { g, cfST: st, cfLT: lt };
+  }
+  function gainsTax(base, g, o) { return taxOn({ normal: max0(base.normal) + g.stO, div: max0(base.div), st: g.stE, lt: g.ltE, lo: g.ltO, vda: max0(base.vda), agri: max0(base.agri) }, o); }
+  function gainsBook(entries, base, o, yearKey, today) {
+    const Y = YEARS[yearKey] || YEARS["2026-27"], now = today || new Date();
+    const so = gainsSetoff(gainsNet(entries)), g = so.g, r = gainsTax(base, g, o), r0 = gainsTax(base, GZ(), o), cg = Math.max(0, r.exact - r0.exact);
+    const gross = GZ(), net = GZ(); let grossAll = 0, loss = 0;
+    (entries || []).forEach(e => { const v = num(e.v); if (!v || gross[e.k] == null) return; net[e.k] += v; if (v > 0) { gross[e.k] += v; grossAll += v; } else loss -= v; });
+    /* each kind's share of the gains tax, by what the tax would be without it */
+    const w = GZ(); let ws = 0; for (const k in w) { if (g[k] > 0) { const h = Object.assign({}, g); h[k] = 0; w[k] = Math.max(0, r.exact - gainsTax(base, h, o).exact); ws += w[k]; } }
+    const bucket = GZ(); for (const k in bucket) bucket[k] = ws > 0 ? cg * w[k] / ws : 0;
+    const regime = o.regime === "old" ? "old" : "new", slabs = regime === "new" ? NEW_SLABS : oldSlabs(o.huf ? 40 : num(o.age) || 40, !!o.huf);
+    const top = Math.max(0, r.normal - (g.stO > 0 ? 1 : 0)); let slab = .30; for (const [hi, rt] of slabs) if (top < hi) { slab = rt; break; }
+    const rS = Math.min(r.surRate, .15), rN = r.surRateSlab;
+    const rate = { ltE: .125, ltO: .125, stE: .20, stO: slab }, fin = { ltE: .125 * (1 + rS) * 1.04, ltO: .125 * (1 + rS) * 1.04, stE: .20 * (1 + rS) * 1.04, stO: slab * (1 + rN) * 1.04 };
+    /* quarterly dues: tax on gains falls in the instalment after the sale; other income follows 15/30/30/25 */
+    const und = o.und === "q4" ? "q4" : "spread", dues = [new Date(Y.start, 5, 15), new Date(Y.start, 8, 15), new Date(Y.start, 11, 15), new Date(Y.start + 1, 2, 15)];
+    const otherTax = Math.max(0, r0.exact - max0(base.credits)), q = []; let paid = 0;
+    for (let i = 0; i < 4; i++) {
+      const wq = e => { const qq = gainQuarter(e.d, Y.start); return qq != null ? (qq <= i ? 1 : 0) : und === "q4" ? (i === 3 ? 1 : 0) : (i + 1) / 4; };
+      const cum = Math.max(0, gainsTax(base, gainsSetoff(gainsNet(entries, wq)).g, o).exact - r0.exact), gq = Math.max(0, cum - paid); paid += gq;
+      const oq = otherTax * [.15, .30, .30, .25][i]; q.push({ i, due: dues[i], gains: gq, other: oq, total: gq + oq, cum });
+    }
+    let next = dues.findIndex(d => now <= new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59)); if (next < 0) next = 3;
+    const ltFree = Math.min(g.ltE, 1.25 * L), taxable = g.stE + g.stO + g.ltE + g.ltO - ltFree - r.exemptUsed;
+    return { r, r0, cg, g, net, gross, grossAll, loss, setOff: grossAll - (g.stE + g.stO + g.ltE + g.ltO), cfST: so.cfST, cfLT: so.cfLT, bucket, rate, fin, rS, rN, slab,
+      q, next, overpaid: Math.max(0, paid - cg), ltFree, basicUsed: r.exemptUsed, taxable: Math.max(0, taxable), room: Math.max(0, 1.25 * L - g.ltE) };
+  }
+  /* a gain of `v` of kind `k` still to be booked: what it adds now, what it would cost next year, and the best split between the two.
+     Next year is assumed to have the same rules and other income and no other gains. */
+  function gainsPlan(entries, base, o, k, v) {
+    v = max0(v); if (!GZ().hasOwnProperty(k)) k = "ltE";
+    const cur = gainsTax(base, gainsSetoff(gainsNet(entries)).g, o).exact, r0 = gainsTax(base, GZ(), o).exact;
+    const nowAdd = (kk, x) => x > 0 ? Math.max(0, gainsTax(base, gainsSetoff(gainsNet(entries, null, { [kk]: x })).g, o).exact - cur) : 0;
+    const nextAdd = x => { if (x <= 0) return 0; const g = GZ(); g[k] = x; return Math.max(0, gainsTax(base, g, o).exact - r0); };
+    const pts = []; for (let i = 0; i <= 20; i++) { const f = i / 20, a = nowAdd(k, v * f), b = nextAdd(v * (1 - f)); pts.push({ f, now: a, next: b, total: a + b }); }
+    let best = pts[0]; pts.forEach(p => { if (p.total < best.total - .5) best = p; });
+    const hold = k === "stE" ? nowAdd("ltE", v) : k === "stO" ? nowAdd("ltO", v) : null;
+    return { v, k, add: pts[20].now, next: pts[0].next, pts, best, allNow: pts[20].total, allLater: pts[0].total, hold };
   }
 
   /* ---------- money maths ---------- */
@@ -851,6 +963,7 @@ footer.fine{margin-top:22px;font-size:.78rem;line-height:1.5;color:var(--ink-3);
   }
 
   return { L, CR, YEARS, RULES_VERIFIED, RATES_ASOF, yearForDate, sec, NEW_SLABS, oldSlabs, slabTax, surRate, taxOn, computePerson, bestRegime, marginalRates, advanceTax,
+    gainQuarter, gainsNet, gainsSetoff, gainsTax, gainsBook, gainsPlan,
     fvLump, fvSip, sipNeeded, emi, loanPath, goalStatus, xirr, retirementSim, PROD, growAfterTax, cagr, CLASSES, GROUPS, LIAB, perMonth, totals, insuredGaps, healthChecks, calendar,
     OCC, occOf, defaultOcc, STAGES, lifeStage, leadOf, suggestMix, TIPS, incomeBand, schemes, plan, bizCompare };
 });
@@ -878,7 +991,7 @@ const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0
 const KEY = "rupee-desk-v1";
 function blankMember(kind, name) { return { id: uid(), kind: kind || "ind", name: name || (kind === "huf" ? "HUF" : "Me"), age: kind === "huf" ? "" : 40, occ: kind === "huf" ? "" : "salaried", regime: "auto", on: true, t: { metro: "no", govt: "no", bizMode: "none", selfSenior: "no", parSenior: "no", payMonth: 4 } }; }
 function blankState() {
-  return { v: 1, meta: { created: Date.now(), updated: Date.now(), sample: false }, year: FE.yearForDate(TODAY), members: [blankMember("ind", "Me")], assets: [], liabs: [], income: [], expense: [], goals: [], policies: [], reminders: [], history: [], biz: [], checklist: {},
+  return { v: 1, meta: { created: Date.now(), updated: Date.now(), sample: false }, year: FE.yearForDate(TODAY), members: [blankMember("ind", "Me")], assets: [], liabs: [], income: [], expense: [], goals: [], policies: [], reminders: [], history: [], biz: [], checklist: {}, gains: {},
     retire: { age: 40, retAge: 60, endAge: 90, corpus: 0, saveMonthly: 0, stepUp: 8, spend: 0, pension: 0, eqPre: 60, eqPost: 35, infl: 6, eqRet: 11.5, eqVol: 18, debtRet: 7 },
     compare: { amt: 10 * L, yrs: 10, who: "", harvest: true }, loan: { id: "", extra: 0, lump: 0, alt: 7 }, tools: { id: "sip" }, ui: { taxWho: "", biz: "" },
     settings: { infl: 6, dependants: "yes", kids: 0, daughter: "no", risk: "balanced", lead: "", target: { equity: 60 }, cloud: true } };
@@ -966,7 +1079,7 @@ const SAMPLES = {
 };
 function migrate(o) { const b = blankState(); if (!o || typeof o !== "object" || !Array.isArray(o.members)) return null; const S = Object.assign(b, o); ["retire", "compare", "loan", "tools", "ui", "settings", "meta"].forEach(k => S[k] = Object.assign({}, blankState()[k], o[k] || {})); S.settings.target = Object.assign({ equity: 60 }, (o.settings || {}).target || {});
   ["members", "assets", "liabs", "income", "expense", "goals", "policies", "reminders", "history", "biz"].forEach(k => { if (!Array.isArray(S[k])) S[k] = []; S[k].forEach(x => { if (x && !x.id) x.id = uid(); }); });
-  S.members.forEach(m => { m.t = Object.assign({}, blankMember(m.kind).t, m.t || {}); if (m.on == null) m.on = true; if (m.kind !== "huf" && !FE.OCC[m.occ]) m.occ = FE.defaultOcc(m.age); }); if (!S.members.length) S.members = [blankMember("ind", "Me")]; if (!FE.YEARS[S.year]) S.year = FE.yearForDate(TODAY); S.checklist = S.checklist || {}; return S; }
+  S.members.forEach(m => { m.t = Object.assign({}, blankMember(m.kind).t, m.t || {}); if (m.on == null) m.on = true; if (m.kind !== "huf" && !FE.OCC[m.occ]) m.occ = FE.defaultOcc(m.age); }); if (!S.members.length) S.members = [blankMember("ind", "Me")]; if (!FE.YEARS[S.year]) S.year = FE.yearForDate(TODAY); S.checklist = S.checklist || {}; if (!S.gains || typeof S.gains !== "object" || Array.isArray(S.gains)) S.gains = {}; return S; }
 let S, storeOK = true;
 try { S = migrate(JSON.parse(localStorage.getItem(KEY))); } catch (e) { storeOK = false; }
 if (!S) S = sampleState();
@@ -1087,7 +1200,7 @@ function lineChart(o) { /* {x:[labels], y:[...], y2, lo, hi, tips:[...], markX, 
 const ROUTES = [
   { id: "home", name: "Home", grp: "home" },
   { id: "wealth", name: "Assets and loans", grp: "money" }, { id: "cash", name: "Cash flow", grp: "money" }, { id: "business", name: "Business", grp: "money" },
-  { id: "tax", name: "Tax", grp: "tax" },
+  { id: "tax", name: "Tax", grp: "tax" }, { id: "gains", name: "Capital gains", grp: "tax" },
   { id: "plan", name: "My plan", grp: "plan" }, { id: "goals", name: "Goals", grp: "plan" }, { id: "retire", name: "Retirement", grp: "plan" }, { id: "loans", name: "Loans", grp: "plan" }, { id: "cover", name: "Insurance", grp: "plan" },
   { id: "invest", name: "Compare options", grp: "more" }, { id: "tools", name: "Calculators", grp: "more" }, { id: "calendar", name: "Calendar", grp: "more" }, { id: "data", name: "Data and backup", grp: "more" }];
 const TABS = [["home", "Home", "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"], ["money", "Money", "M4 7h16v11H4z M4 10h16 M15.5 14.5h1.5"], ["tax", "Tax", "M7 3h10v18l-2.5-1.5L12 21l-2.5-1.5L7 21z M10 8h4 M10 12h4"], ["plan", "Plan", "M4 19h16 M6 16l4-5 3 3 5-7"], ["more", "More", "M5 12h.01 M12 12h.01 M19 12h.01"]];
@@ -1685,6 +1798,194 @@ VIEWS.business = {
         ${line(c.gst.exempt ? "ok" : c.gst.over ? "warn" : "ok", c.gst.exempt ? "GST: exempt services need no registration" : c.gst.over ? "GST registration is required" : "Below the GST registration limit", c.gst.exempt ? "Healthcare and education services are exempt. Taxable side income, such as rent from commercial property, still counts towards the ₹20 lakh limit." : "The limit is " + sh(c.gst.limit) + " a year in most states (lower in some north-eastern and hill states). Selling to other states or through online marketplaces can require it earlier.")}
         ${isFinite(c.bufferMonths) ? line(c.bufferMonths >= 6 ? "ok" : c.bufferMonths >= 3 ? "warn" : "bad", "Business buffer covers " + c.bufferMonths.toFixed(1) + " months of fixed costs", c.bufferMonths >= 6 ? "Six months or more lets the business ride out a slow spell without touching family savings." : "Aim for six months (" + sh(c.fixed * 6) + "), kept apart from the family emergency fund. You hold " + sh(c.reserve) + ".") : line("info", "Add fixed monthly costs to size a buffer", "Rent, salaries and loan EMIs that continue when income stops.")}
       </div></section>`;
+  }
+};
+
+/* ---------- capital gains: a book of up to 20 long-term and 20 short-term sales, quarterly dues, and a sale planner ---------- */
+const CG_ROWS = 20, CG_KINDS = [["ltE", "Long-term equity"], ["ltO", "Long-term other"], ["stE", "Short-term equity"], ["stO", "Short-term other"]];
+const cgBlank = () => Array.from({ length: CG_ROWS }, () => ({ v: null, neg: false, t: "e", d: "" }));
+const CAL = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 3v3M13 3v3"/></svg>';
+/* "1.5L", "2 cr", "50k", "(40,000)" and "-40000" all work */
+function cgParse(s) {
+  s = String(s || "").trim().toLowerCase().replace(/[₹,\s]/g, "").replace(/−/g, "-"); if (!s) return null; let neg = false;
+  if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+  if (s[0] === "-") { neg = !neg; s = s.slice(1); } else if (s[0] === "+") s = s.slice(1);
+  const m = s.match(/^(\d*\.?\d+)(cr|crore|crores|l|lakh|lakhs|lac|k)?$/); if (!m) return NaN;
+  const v = Math.round(parseFloat(m[1]) * ({ cr: 1e7, crore: 1e7, crores: 1e7, l: 1e5, lakh: 1e5, lakhs: 1e5, lac: 1e5, k: 1e3 }[m[2]] || 1)); return neg ? -v : v;
+}
+function cgWho() { let m = member(S.ui.gainsWho) || member(S.ui.taxWho); if (!m) m = S.members[0]; S.ui.gainsWho = m.id; return m; }
+/* the book for a person; first visit seeds it from the gains already on the Tax page */
+function cgBook(p) {
+  if (!S.gains || typeof S.gains !== "object") S.gains = {};
+  let b = S.gains[p.id];
+  if (!b || !Array.isArray(b.L) || !Array.isArray(b.S)) {
+    b = S.gains[p.id] = { L: cgBlank(), S: cgBlank(), und: "spread", plan: { v: "", k: "ltE" } };
+    const seed = (side, i, v, t) => { v = N(v); if (v) Object.assign(b[side][i], { v: Math.abs(v), neg: v < 0, t }); };
+    seed("L", 0, p.t.lt112A, "e"); seed("L", 1, p.t.ltOther, "o"); seed("S", 0, p.t.st111A, "e"); seed("S", 1, p.t.stSlab, "o");
+  }
+  ["L", "S"].forEach(k => { while (b[k].length < CG_ROWS) b[k].push({ v: null, neg: false, t: "e", d: "" }); });
+  if (!b.plan) b.plan = { v: "", k: "ltE" };
+  return b;
+}
+const cgKey = (side, r) => (side === "L" ? "lt" : "st") + (r.t === "o" ? "O" : "E");
+const cgVal = r => r.v == null || r.v === "" ? 0 : (r.neg ? -N(r.v) : N(r.v));
+function cgEntries(b) { const out = []; ["L", "S"].forEach(side => b[side].forEach(r => { const v = cgVal(r); if (v) out.push({ v, k: cgKey(side, r), d: r.d || "" }); })); return out; }
+function cgBase(p) {
+  const b = FE.bestRegime(p, S.year), r = b.r, n = k => Math.max(0, N(p.t[k]));
+  return { b, base: { normal: Math.max(0, r.normal - r.stSlab), div: r.c.div, vda: r.c.vda, agri: r.c.agri, credits: n("tds") + n("tcs") },
+    o: { regime: b.pick, age: p.age, huf: p.kind === "huf" } };
+}
+const cgIn = v => v == null || v === "" ? "" : fmt(N(v));
+const cgRate = (base, fin) => `<span class="tag">${pct(base, Math.round(base * 1000) % 10 ? 1 : 0)}</span><i>→</i><span class="tag acc">${pct(fin, 2)}</span>`;
+const CG_DUE = ["15 Jun", "15 Sep", "15 Dec", "15 Mar"];
+
+VIEWS.gains = {
+  render() {
+    const Y = FE.YEARS[S.year], p = cgWho(), b = cgBook(p);
+    const rows = side => b[side].map((r, i) => `<div class="cg-row"><button type="button" class="cg-sg" id="cg-${side}${i}s" aria-label="Gain or loss, row ${i + 1}">+</button><input class="cg-amt" id="cg-${side}${i}" inputmode="decimal" autocomplete="off" placeholder="${i + 1}. Amount" aria-label="${side === "L" ? "Long" : "Short"}-term amount ${i + 1}"><button type="button" class="cg-ty" id="cg-${side}${i}t">Equity</button><button type="button" class="cg-dt" id="cg-${side}${i}d" aria-label="Sale date, optional">${CAL}</button><div class="cg-rt" id="cg-${side}${i}x"></div><div class="cg-dw" id="cg-${side}${i}w" hidden><label>Sale date <input type="date" id="cg-${side}${i}dd" min="${Y.start}-04-01" max="${Y.start + 1}-03-31"></label><button type="button" class="btn sm" id="cg-${side}${i}dc">No date</button></div></div>`).join("");
+    const led = (side, title, sub, rates) => `<section class="card cg-led"><h3><span>${title}</span><span id="cg-${side}sum"></span></h3><p class="small">${sub}</p><div class="cg-rates">${rates}</div><div class="cg-lt"><div><span>Net gain</span><b id="cg-${side}net"></b></div><div><span>Tax</span><b id="cg-${side}tax"></b></div><div><span>Effective</span><b id="cg-${side}eff"></b></div></div><div id="cg-${side}rows">${rows(side)}</div></section>`;
+    return `<div class="ph"><div><h2>Capital gains</h2><p>${esc(Y.label)}. One box per sale. Losses, the ₹1.25 lakh relief, surcharge and cess are worked in, with the tax due each quarter.</p></div><div class="btns"><button class="btn" type="button" id="cg-send">Send totals to Tax</button><button class="btn" type="button" id="cg-copy">Copy summary</button></div></div>
+    <div class="pills" id="cg-pills" style="margin-bottom:8px"></div><p class="small" id="cg-base" style="margin-bottom:12px"></p>
+    <button class="pin" id="cg-pin" type="button" aria-label="Jump to the result"></button>
+    <div class="cols"><div class="stack">
+      ${led("L", "Long-term gains", "Equity held over 12 months, other assets over 24. Tap the type for property, gold or unlisted shares.", `<div><span>Equity</span><span id="cg-rLe"></span><small>after ₹1.25 L free</small></div><div><span>Other</span><span id="cg-rLo"></span><small>no relief</small></div>`)}
+      ${led("S", "Short-term gains", "Equity held up to 12 months. “Other” covers debt funds and other assets, taxed at your slab.", `<div><span>Equity</span><span id="cg-rSe"></span></div><div><span>Other</span><span id="cg-rSo"></span><small>your slab</small></div>`)}
+      <div class="btns"><button class="btn sm danger" type="button" id="cg-clear">Clear ${esc(p.name)}'s gains</button></div>
+    </div>
+    <div class="stack sticky" id="cg-out">
+      <section class="hero"><div class="eyebrow">Tax on capital gains</div><div class="big" id="cg-big"></div><div class="sub" id="cg-sub"></div></section>
+      <section class="card"><h3><span>Due each quarter</span><span id="cg-qh"></span></h3><div class="cg-qs" id="cg-qs"></div>
+        <div class="legend"><span><i style="background:var(--gold)"></i>Capital gains</span><span><i style="background:var(--accent)"></i>Other income</span></div>
+        <p class="small" id="cg-qd" style="margin-top:8px"></p>
+        <div class="f" style="margin-top:10px"><label>Gains with no date</label><div class="seg" id="cg-und"><button type="button" data-v="spread">Spread evenly</button><button type="button" data-v="q4">All in the last quarter</button></div></div></section>
+      <section class="card"><h3><span>From rate to final rate</span></h3><div id="cg-lad"></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Rate</span><span><i style="background:var(--gold)"></i>Surcharge</span><span><i style="background:var(--red)"></i>Cess</span></div><p class="small" id="cg-surn" style="margin-top:8px"></p></section>
+    </div></div>
+    <section class="card" id="cg-plan" style="margin-top:14px"><h3><span>Plan a sale</span><span id="cg-ph"></span></h3>
+      <div class="cg-pg"><div><div class="fields"><div class="f"><label for="cg-pv">Gain you plan to book</label><input id="cg-pv" inputmode="decimal" autocomplete="off" placeholder="₹ gain"><small id="cg-pvw"></small></div></div>
+        <div class="f"><label>Kind of gain</label><div class="seg cg-kseg" id="cg-pk">${CG_KINDS.map(([k, n]) => `<button type="button" data-v="${k}">${n}</button>`).join("")}</div></div>
+        <div class="cg-add" id="cg-add"></div><p class="small" id="cg-adds"></p></div>
+      <div><p class="small" style="margin-bottom:6px">Total tax over this year and next, by how much you book before 31 March</p><div id="cg-chart"></div><div id="cg-cmp" style="margin-top:10px"></div></div></div>
+      <div class="tiles" id="cg-win" style="margin-top:14px"></div><div class="stack" id="cg-tips" style="margin-top:12px;gap:8px"></div></section>
+    <section class="card" style="margin-top:14px"><h3><span>From gains to tax</span></h3><div class="cg-flow"><div id="cg-wf"></div><div class="tw"><table id="cg-bd"></table></div></div><p class="small" id="cg-cf" style="margin-top:8px"></p></section>
+    <footer class="fine">Other income, regime and TDS come from the Tax page; gains entered on the Tax page are left out here, so use Send totals to Tax to carry these totals across. Short-term losses go first against short-term gains, long-term losses against long-term gains, then the rest of a short-term loss against long-term gains. Tax on a gain is due at the next advance-tax instalment after the sale and, paid then, draws no interest under s.234C. Plan a sale assumes next year has the same rules and other income and no other gains. Rules verified ${FE.RULES_VERIFIED}.</footer>`;
+  },
+  mount(v) {
+    const p = cgWho(), b = cgBook(p), self = this;
+    const paintRow = (side, i) => { const r = b[side][i], q = FE.gainQuarter(r.d, FE.YEARS[S.year].start);
+      $("#cg-" + side + i, v).value = cgIn(r.v); const sg = $("#cg-" + side + i + "s", v); sg.textContent = r.neg ? "−" : "+"; sg.classList.toggle("neg", !!r.neg);
+      const ty = $("#cg-" + side + i + "t", v); ty.textContent = r.t === "o" ? "Other" : "Equity"; ty.classList.toggle("o", r.t === "o");
+      $("#cg-" + side + i + "dd", v).value = r.d || ""; const dt = $("#cg-" + side + i + "d", v); dt.innerHTML = q == null ? CAL : "Q" + (q + 1); dt.classList.toggle("on", q != null); };
+    const paintAll = () => { ["L", "S"].forEach(side => b[side].forEach((_, i) => paintRow(side, i))); $("#cg-pv", v).value = cgIn(b.plan.v);
+      $$("#cg-und button", v).forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === (b.und || "spread")))); $$("#cg-pk button", v).forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === b.plan.k))); };
+    paintAll();
+    ["L", "S"].forEach(side => { const box = $("#cg-" + side + "rows", v);
+      box.addEventListener("input", e => { const t = e.target; if (!t.classList.contains("cg-amt")) return; const i = +t.id.slice(4), r = b[side][i], x = cgParse(t.value);
+        t.classList.toggle("bad", Number.isNaN(x)); if (Number.isNaN(x)) return;
+        if (x == null) r.v = null; else { r.v = Math.abs(x); if (/^\s*[-−(]/.test(t.value)) r.neg = true; }
+        const sg = $("#cg-" + side + i + "s", v); sg.textContent = r.neg ? "−" : "+"; sg.classList.toggle("neg", !!r.neg); save(); self.refresh(v); });
+      box.addEventListener("focusout", e => { const t = e.target; if (t.classList.contains("cg-amt") && !t.classList.contains("bad")) t.value = cgIn(b[side][+t.id.slice(4)].v); });
+      box.addEventListener("change", e => { const t = e.target; if (t.type !== "date") return; const i = parseInt(t.id.slice(4)); b[side][i].d = t.value; paintRow(side, i); save(); self.refresh(v); });
+      box.addEventListener("click", e => { const bt = e.target.closest("button"); if (!bt) return; const m = bt.id.match(/^cg-[LS](\d+)(s|t|d|dc)$/); if (!m) return; const i = +m[1], r = b[side][i];
+        if (m[2] === "s") r.neg = !r.neg; else if (m[2] === "t") r.t = r.t === "o" ? "e" : "o";
+        else if (m[2] === "d") { const w = $("#cg-" + side + i + "w", v); w.hidden = !w.hidden; if (!w.hidden) $("#cg-" + side + i + "dd", v).focus(); return; }
+        else { r.d = ""; $("#cg-" + side + i + "w", v).hidden = true; }
+        paintRow(side, i); save(); self.refresh(v); });
+    });
+    $("#cg-und", v).addEventListener("click", e => { const x = e.target.closest("button"); if (!x) return; b.und = x.dataset.v; paintAll(); save(); self.refresh(v); });
+    $("#cg-pk", v).addEventListener("click", e => { const x = e.target.closest("button"); if (!x) return; b.plan.k = x.dataset.v; paintAll(); save(); self.refresh(v); });
+    const pv = $("#cg-pv", v);
+    pv.addEventListener("input", () => { const x = cgParse(pv.value); pv.classList.toggle("bad", Number.isNaN(x) || x < 0); if (Number.isNaN(x) || x < 0) return; b.plan.v = x || ""; save(); self.refresh(v); });
+    pv.addEventListener("blur", () => { if (!pv.classList.contains("bad")) pv.value = cgIn(b.plan.v); });
+    $("#cg-qs", v).addEventListener("click", e => { const x = e.target.closest("[data-q]"); if (!x) return; self.qSel = +x.dataset.q; self.refresh(v); });
+    v.addEventListener("click", e => { const x = e.target.closest("[data-who]"); if (x) { S.ui.gainsWho = x.dataset.who; self.qSel = null; save(); render(); } });
+    $("#cg-pin", v).onclick = () => $("#cg-out", v).scrollIntoView({ behavior: "smooth", block: "start" });
+    $("#cg-clear", v).onclick = () => { const old = JSON.stringify(b); b.L = cgBlank(); b.S = cgBlank(); paintAll(); save(); self.refresh(v);
+      toast(p.name + "'s gains cleared", () => { Object.assign(b, JSON.parse(old)); save(); render(); }); };
+    $("#cg-send", v).onclick = () => { const gb = self.last; if (!gb) return; const keys = { ltE: "lt112A", ltO: "ltOther", stE: "st111A", stO: "stSlab" }, old = {};
+      for (const k in keys) { old[keys[k]] = p.t[keys[k]]; p.t[keys[k]] = Math.round(gb.net[k]) || ""; }
+      save(); toast("Totals sent to " + p.name + "'s Tax page", () => { Object.assign(p.t, old); save(); render(); }); };
+    $("#cg-copy", v).onclick = async () => { const gb = self.last; if (!gb) return; const Y = FE.YEARS[S.year];
+      const t = [`Rupee Desk, capital gains, ${p.name}, ${Y.label} (${gb.o.regime} regime)`, `Tax on gains: ${inr(gb.cg)}; total tax ${inr(gb.r.exact)}`, ...gb.q.map((x, i) => `${CG_DUE[i]}: ${inr(x.total)} (gains ${inr(x.gains)}, other income ${inr(x.other)})`)].join("\n");
+      try { await navigator.clipboard.writeText(t); toast("Summary copied"); } catch (err) { toast("Copy was blocked by the browser"); } };
+    this.refresh(v);
+  },
+  refresh(v) {
+    const p = cgWho(), b = cgBook(p), Y = FE.YEARS[S.year], { b: br, base, o } = cgBase(p); o.und = b.und;
+    const ent = cgEntries(b), gb = FE.gainsBook(ent, base, o, S.year, TODAY); gb.o = o; this.last = gb;
+    $("#cg-pills", v).innerHTML = S.members.map(m => `<button class="pill ${m.on === false ? "off" : ""}" type="button" data-who="${m.id}" aria-pressed="${m.id === p.id}">${esc(m.name || "Person")}</button>`).join("");
+    $("#cg-base", v).innerHTML = `${esc(p.name)}: other income ${sh(base.normal)} at slab rates${base.div ? ", dividends " + sh(base.div) + " within it" : ""}, ${br.pick} regime${base.credits ? ", TDS " + sh(base.credits) : ""}. <a href="#tax">Change on the Tax page</a>`;
+    /* rates beside the boxes */
+    $("#cg-rLe", v).innerHTML = cgRate(gb.rate.ltE, gb.fin.ltE); $("#cg-rLo", v).innerHTML = cgRate(gb.rate.ltO, gb.fin.ltO);
+    $("#cg-rSe", v).innerHTML = cgRate(gb.rate.stE, gb.fin.stE); $("#cg-rSo", v).innerHTML = cgRate(gb.rate.stO, gb.fin.stO);
+    ["L", "S"].forEach(side => { let net = 0, filled = 0;
+      b[side].forEach((r, i) => { const x = cgVal(r), k = cgKey(side, r), el = $("#cg-" + side + i + "x", v); net += x; if (x) filled++;
+        if (!x) { el.innerHTML = ""; return; } if (x < 0) { el.innerHTML = "<span>Loss, set off against gains</span>"; return; }
+        const t = gb.gross[k] > 0 ? gb.bucket[k] * x / gb.gross[k] : 0; el.innerHTML = `${cgRate(gb.rate[k], gb.fin[k])}<b>tax ${inr(t)}</b>`; });
+      const tx = side === "L" ? gb.bucket.ltE + gb.bucket.ltO : gb.bucket.stE + gb.bucket.stO;
+      $("#cg-" + side + "net", v).textContent = sh(net); $("#cg-" + side + "tax", v).textContent = sh(tx); $("#cg-" + side + "eff", v).textContent = net > 0 ? pct(tx / net, 2) : "–";
+      $("#cg-" + side + "sum", v).textContent = filled + " of " + CG_ROWS; });
+    const netAll = gb.g.stE + gb.g.stO + gb.g.ltE + gb.g.ltO;
+    $("#cg-big", v).textContent = inr(gb.cg);
+    $("#cg-sub", v).textContent = (netAll > 0 ? pct(gb.cg / netAll, 2) + " of net gains of " + sh(netAll) : "No net gains yet") + " · total tax " + sh(gb.r.exact);
+    /* quarters */
+    if (this.qSel == null) this.qSel = gb.next; const qs = this.qSel, mx = Math.max(1, ...gb.q.map(x => x.total));
+    $("#cg-qh", v).textContent = "¼ split " + sh(gb.r.exact / 4);
+    $("#cg-qs", v).innerHTML = gb.q.map((x, i) => `<button type="button" class="cg-q${i === gb.next ? " now" : ""}" data-q="${i}" aria-pressed="${i === qs}"><span class="v">${sh(x.total)}</span><span class="cg-qb"><i style="height:${x.other / mx * 100}%;background:var(--accent)"></i><i style="height:${x.gains / mx * 100}%;background:var(--gold)"></i></span><b>Q${i + 1}${i === gb.next ? " · next" : ""}</b><span>by ${CG_DUE[i]}</span></button>`).join("");
+    const x = gb.q[qs], paid = gb.q.slice(0, qs + 1).reduce((s, z) => s + z.total, 0);
+    $("#cg-qd", v).innerHTML = `<b>By ${dfmt(x.due)}:</b> ${inr(x.other)} for other income${base.credits ? " after TDS" : ""} and ${inr(x.gains)} for gains, ${inr(x.total)} in all. Paid by then: ${inr(paid)}.` + (qs === 3 ? " Gains after 15 March can be paid by 31 March." : "") + (gb.overpaid > 1 ? ` Losses later in the year cut the gains tax by ${inr(gb.overpaid)}; it comes back as a credit.` : "");
+    /* ladder */
+    const sc = z => (z / .45 * 100).toFixed(2) + "%";
+    $("#cg-lad", v).innerHTML = CG_KINDS.map(([k, n]) => { const r = gb.rate[k], s = k === "stO" ? gb.rN : gb.rS, su = r * s, ce = (r + su) * .04;
+      return `<div class="cg-lr${gb.gross[k] > 0 ? "" : " dim"}"><span>${n}</span><span class="cg-lb"><i style="width:${sc(r)};background:var(--accent)"></i><i style="width:${sc(su)};background:var(--gold)"></i><i style="width:${sc(ce)};background:var(--red)"></i></span><b>${pct(gb.fin[k], 2)}</b></div>`; }).join("");
+    $("#cg-surn", v).textContent = gb.rS === 0 && gb.rN === 0 ? "No surcharge: total income is under ₹50 lakh." : `Surcharge ${pct(gb.rS, 0)} on gains and dividends (capped at 15%), ${pct(gb.rN, 0)} on other income.` + (gb.r.relief > 0 ? " Marginal relief applied." : "");
+    /* pin for phones */
+    const nq = gb.q[gb.next];
+    $("#cg-pin", v).innerHTML = `<span style="opacity:1;letter-spacing:0;text-transform:none"><span>Tax on gains</span><b>${inr(gb.cg)}</b></span><span style="text-align:right;opacity:1;letter-spacing:0;text-transform:none"><span>Due ${CG_DUE[gb.next]} ↓</span><b>${inr(nq.total)}</b></span>`;
+    /* waterfall and working */
+    const gg = Math.max(gb.grossAll, gb.cg, 1), wf = [["Gross gains", 0, gb.grossAll, "c3"], ["Losses set off", gb.grossAll - gb.setOff, gb.setOff, "red"], ["₹1.25 lakh relief", gb.grossAll - gb.setOff - gb.ltFree, gb.ltFree, "accent"], ["Basic exemption used", gb.taxable, gb.basicUsed, "accent"], ["Taxable gains", 0, gb.taxable, "gold"], ["Tax on gains", 0, gb.cg, "red"]];
+    $("#cg-wf", v).innerHTML = wf.map(([n, s, l, c], i) => `<div class="cg-wr"><span>${n}</span><span class="cg-wt"><i style="left:${s / gg * 100}%;width:${l > 0 ? Math.max(.6, l / gg * 100) : 0}%;background:var(--${c})"></i></span><b>${i > 0 && i < 4 && l > 0 ? "−" : ""}${inr(l)}</b></div>`).join("");
+    const r = gb.r, row = (l, val, c) => `<tr class="${c || ""}"><td>${l}</td><td class="${val < 0 ? "neg" : ""}">${inr(val)}</td></tr>`;
+    $("#cg-bd", v).innerHTML = row("Tax at slab rates" + (gb.g.stO ? ", with slab gains" : ""), r.slabTax) + (r.rebate ? row("Rebate", -r.rebate, "sub") : "") + row("Tax on gains at 20% and 12.5%", r.stTax + r.ltTax) + (r.vdaTax ? row("Tax on crypto at 30%", r.vdaTax) : "") + row("Surcharge" + (r.relief ? ", after marginal relief of " + inr(r.relief) : ""), r.sur) + row("Health and education cess, 4%", r.cess) + row("Total tax", r.exact, "tot") + row("Without these gains", gb.r0.exact, "sub") + row("Tax on gains", gb.cg, "tot");
+    const cf = gb.cfST + gb.cfLT; $("#cg-cf", v).textContent = cf > 0 ? `Loss left to carry forward: ${inr(cf)} (short-term ${inr(gb.cfST)}, long-term ${inr(gb.cfLT)}). It can be used for 8 years if the return is filed on time.` : "";
+    this.plan(v, p, b, base, o, ent, gb);
+  },
+  plan(v, p, b, base, o, ent, gb) {
+    const val = Math.max(0, N(b.plan.v)), pl = FE.gainsPlan(ent, base, o, b.plan.k, val), Y = FE.YEARS[S.year];
+    $("#cg-pvw", v).textContent = words(val);
+    $("#cg-add", v).textContent = val ? "+" + inr(pl.add) : "₹0";
+    $("#cg-adds", v).textContent = val ? `Extra tax if booked by 31 March ${Y.start + 1}, ${pct(pl.add / val, 2)} of the gain.` : "Enter a gain to see what it adds.";
+    $("#cg-ph", v).textContent = val ? words(val) : "";
+    if (!val) { $("#cg-chart", v).innerHTML = '<p class="empty">Enter a gain to draw the comparison.</p>'; $("#cg-cmp", v).innerHTML = ""; }
+    else {
+      const nar = NARROW.matches, W = nar ? 360 : 560, H = nar ? 200 : 220, Lm = 60, R = 12, T = 14, B = 24, pts = pl.pts;
+      let lo = Math.min(...pts.map(z => z.total)), hi = Math.max(...pts.map(z => z.total)); const pad = Math.max((hi - lo) * .15, hi * .02, 1); lo = Math.max(0, lo - pad); hi += pad;
+      const X = f => Lm + f * (W - Lm - R), Yv = y => T + (1 - (y - lo) / (hi - lo)) * (H - T - B);
+      let g = `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Total tax over two years by share booked before 31 March">`;
+      for (let i = 0; i <= 3; i++) { const y = lo + (hi - lo) * i / 3; g += `<line class="gl" x1="${Lm}" x2="${W - R}" y1="${Yv(y)}" y2="${Yv(y)}"/><text x="${Lm - 8}" y="${Yv(y) + 4}" text-anchor="end">${sh(y)}</text>`; }
+      [0, .25, .5, .75, 1].forEach((f, i) => { if (nar && i % 2) return; g += `<text x="${X(f)}" y="${H - 6}" text-anchor="${f === 0 ? "start" : f === 1 ? "end" : "middle"}">${f * 100}% now</text>`; });
+      const d = pts.map((z, i) => (i ? "L" : "M") + X(z.f).toFixed(1) + " " + Yv(z.total).toFixed(1)).join("");
+      g += `<path class="band" d="${d}L${X(1)} ${H - B}L${X(0)} ${H - B}Z"/><path class="ln" d="${d}"/>`;
+      const bx = X(pl.best.f), by = Yv(pl.best.total), rt = pl.best.f < .6;
+      g += `<circle class="dot" cx="${bx}" cy="${by}" r="6" style="fill:var(--gold)"/><text x="${rt ? bx + 10 : bx - 10}" y="${Math.max(T + 10, by - 10)}" text-anchor="${rt ? "start" : "end"}" style="fill:var(--ink);font-weight:600">Lowest ${sh(pl.best.total)}</text>`;
+      const cw = (W - Lm - R) / 20; pts.forEach(z => { g += `<rect class="hit" x="${X(z.f) - cw / 2}" y="${T}" width="${cw}" height="${H - T - B}" data-tip="${Math.round(z.f * 100)}% now: ${inr(z.now)} this year + ${inr(z.next)} next year = ${inr(z.total)}"/>`; });
+      $("#cg-chart", v).innerHTML = g + "</svg>";
+      const lab = pl.best.f > 0 && pl.best.f < 1 ? `Best: ${Math.round(pl.best.f * 100)}% now, rest in April` : pl.best.f === 1 ? "Best: all now" : "Best: all from April";
+      $("#cg-cmp", v).innerHTML = hbars([{ label: "All by 31 March", v: pl.allNow, text: inr(pl.allNow), c: "accent" }, { label: lab, v: pl.best.total, text: inr(pl.best.total), c: "gold" }, { label: "All from 1 April", v: pl.allLater, text: inr(pl.allLater), c: "c1" }]);
+    }
+    /* sale windows from today */
+    const ins = [[new Date(Y.start, 5, 15), "15 Jun"], [new Date(Y.start, 8, 15), "15 Sep"], [new Date(Y.start, 11, 15), "15 Dec"], [new Date(Y.start + 1, 2, 15), "15 Mar"], [new Date(Y.start + 1, 2, 31), "31 Mar"]];
+    const day = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()), today = day(TODAY), fyStart = new Date(Y.start, 3, 1);
+    let start = today < fyStart ? fyStart : today; const win = [];
+    for (const [d, l] of ins) { if (d < start) continue; win.push({ k: (+start === +today ? "Sell now" : "Sell " + dfmt(start, { day: "numeric", month: "short" })) + " to " + l, v: val ? inr(pl.add) : "–", s: "Pay by " + dfmt(d) }); start = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1); }
+    win.push({ k: "Sell on or after 1 Apr " + (Y.start + 1), v: val ? inr(pl.next) : "–", s: val ? `${inr(pl.next * .15)} by 15 Jun ${Y.start + 1}, the rest by 15 Mar ${Y.start + 2}` : "Next year's instalments" });
+    $("#cg-win", v).innerHTML = win.slice(-4).map(w => `<div class="tile"><div class="k">${w.k}</div><div class="v">${w.v}</div><div class="s">${w.s}</div></div>`).join("");
+    /* pointers */
+    const tips = [];
+    if (val && pl.hold != null) tips.push(`<b>Wait until it turns long-term</b> (12 months for equity, 24 for others): ${inr(pl.hold)} instead of ${inr(pl.add)}, a saving of ${inr(Math.max(0, pl.add - pl.hold))}.`);
+    tips.push(gb.room > 0 ? `<b>${inr(gb.room)} of long-term equity gains can still be booked tax-free this year.</b> Selling and buying back raises your cost for later.` : "This year's ₹1.25 lakh of tax-free long-term equity gains is used up. A fresh ₹1.25 lakh opens on 1 April.");
+    const cf = gb.cfST + gb.cfLT; tips.push(cf > 0 ? `<b>${inr(cf)} of losses are not yet used.</b> Gains booked against them this year cost no tax.` : "Booking a loss before 31 March cuts this year's gains tax. A short-term loss can offset any gain.");
+    $("#cg-tips", v).innerHTML = tips.map((t, i) => `<div class="note${i === 0 && val && pl.hold != null ? " gold" : ""}">${t}</div>`).join("");
   }
 };
 
